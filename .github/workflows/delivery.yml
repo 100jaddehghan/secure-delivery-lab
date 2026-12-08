@@ -26,7 +26,8 @@ jobs:
         run: |
           docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --tag secure-delivery-lab:ci .
           docker run --detach --name lab --read-only --cap-drop ALL --security-opt no-new-privileges --publish 127.0.0.1:8000:8000 secure-delivery-lab:ci
-          if ! curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8000/healthz; then
+          if ! curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8000/healthz |
+            python -c 'import json, sys; sys.exit(0 if json.load(sys.stdin) == {"status": "ok"} else "Unexpected health response")'; then
             docker logs lab
             exit 1
           fi
