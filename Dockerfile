@@ -3,7 +3,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY requirements.txt .
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends --only-upgrade zlib1g \
+    && apt-get install --yes --no-install-recommends --only-upgrade openssl libssl3t64 openssl-provider-legacy libzstd1 zlib1g \
     && rm -rf /var/lib/apt/lists/* \
     && python -m pip install --no-cache-dir -r requirements.txt \
     && python -m pip uninstall --yes pip \
